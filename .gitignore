@@ -1,0 +1,5 @@
+build/
+corpus/parse/
+corpus/diff/
+*.profraw
+*.profdata
