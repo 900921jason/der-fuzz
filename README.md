@@ -9,7 +9,7 @@ accept but extract different fields, is a finding.
 
 | | |
 |---|---|
-| Real certificates | **223/223** (208 system/Homebrew roots + 15 ML-DSA/RSA/ECDSA certs from [pq-mini-ca](../pq-mini-ca)): both parsers accept, every extracted field equal |
+| Real certificates | **223/223** (208 system/Homebrew roots + 15 ML-DSA/RSA/ECDSA certs from [pq-mini-ca](https://github.com/900921jason/pq-mini-ca)): both parsers accept, every extracted field equal |
 | Differential fuzzing | **12 findings, all fixed**, each kept as a regression input in `tests/regress/` |
 | Memory-safety fuzzing | final code: **203,904,619 executions in 25 min (≈136k/s), 0 crashes, 0 sanitizer reports**; an earlier version ran 124M executions with the same result |
 | Final differential run | after the 12th fix: **52,628,922 executions in 30 min, 0 new findings** (differential runs are ~5× slower: every input is also parsed by OpenSSL) |
@@ -61,7 +61,7 @@ Needs Homebrew `llvm` (libFuzzer), `lld`, `openssl@3`.
 
 ```bash
 make                         # fuzzers + tests (clang 23, -Werror, ASan+UBSan)
-./tools/make_seeds.sh        # seed corpus (uses ../pq-mini-ca for PQC certificates)
+./tools/make_seeds.sh        # seed corpus (PQC certificates need pq-mini-ca cloned next to this repo)
 make test                    # real certs + regressions vs OpenSSL, edge vectors
 build/fuzz_parse corpus/parse corpus/seeds -max_len=16384 -max_total_time=600
 ./tools/diff_round.sh 600    # differential round; prints OpenSSL's reason for a finding
